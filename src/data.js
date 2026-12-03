@@ -91,6 +91,7 @@ export const experience = [
     role: 'Software Developer Intern',
     period: 'Jul 2022 – Aug 2022',
     points: [
+      'Received a full-time graduate return offer at the end of the internship.',
       'Designed CI/CD pipelines with Jenkins and Terraform; automated deployments with Octopus Deploy.',
       'Handled data ingestion with Google Cloud Pub/Sub and AWS.',
       'Improved observability with Prometheus, Grafana and Jaeger tracing.',
