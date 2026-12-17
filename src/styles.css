@@ -326,3 +326,19 @@ main, .contact { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
   .case-nav { grid-template-columns: 1fr; }
   .case-nav .next { text-align: left; }
 }
+
+/* Search + paging (projects, professional development) */
+.pd-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.pd-head h4 { margin-bottom: 0; }
+.search {
+  display: block; font: 0.9rem var(--sans); color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; min-width: 260px;
+  transition: border-color 0.2s;
+}
+.pd .search { background: var(--bg); min-width: 220px; }
+#projects .search { width: min(100%, 420px); margin-bottom: 14px; }
+.search:focus { outline: none; border-color: var(--accent); }
+.pager { align-items: center; margin: 18px 0 0; }
+.pager button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+#projects .pager { margin-bottom: 8px; }
+@media (max-width: 560px) { .search, .pd .search { min-width: 0; width: 100%; } }

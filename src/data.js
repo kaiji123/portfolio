@@ -370,3 +370,15 @@ export const memberships = [
   { org: 'Oxford Finance Society (OFS)', role: 'General Member', dates: 'Oct 2026 – Present', school: 'University of Oxford' },
   { org: 'Computer Science Society (CSS)', role: 'Member', dates: 'Sep 2020 – Sep 2021', school: 'University of Birmingham' },
 ];
+
+export const professionalDevelopment = [
+  { title: 'Oxford DevFest 2026', issuer: 'Google Developer Group Oxford', date: 'Dec 2026', text: 'One-day festival on AI-assisted software development and AI startups, with speakers from Google Cloud, Google for Startups Accelerator EMEA and Google Developer Experts.' },
+  { title: 'How Is AI Governed? Policy Developments in the US and EU', issuer: 'Oxford AI Safety Initiative (OAISI)', date: 'Nov 2026', text: 'Seminar and group exercise on AI regulation and governance frameworks in the US and EU.' },
+  { title: 'Masterclass: Making LLMs Dependable', issuer: 'Emily Phuong Nghiem (Meta, ex-Bloomberg)', date: 'Nov 2026', text: 'Taking LLM systems from prototype to dependable product: accuracy, reliability and scale.' },
+  { title: 'Talk with Neel Nanda (Google DeepMind)', issuer: 'Mathematical Institute, University of Oxford', date: 'Nov 2026', text: 'Talk by Neel Nanda, who leads the mechanistic interpretability team at Google DeepMind.' },
+  { title: 'FIRESIDE: Sovereign AI', issuer: 'Oxford Artificial Intelligence Society (OxAI)', date: 'Nov 2026', text: 'Fireside chat on sovereign AI: how nations build and control their own AI models, compute and data.' },
+  { title: 'Distinguished Speaker Seminar with David Baker', issuer: 'Department of Statistics, University of Oxford', date: 'Nov 2026', text: 'Seminar by David Baker, 2024 Nobel laureate in Chemistry and director of the Institute for Protein Design (University of Washington), on "Advances in computational protein design": using deep learning to design new proteins from scratch for challenges in health, technology and sustainability.' },
+  { title: 'Masterclass: Sales (Part 3) with Udai Dhamija', issuer: 'Oxbridge AI X · Online', date: 'Nov 2026', text: 'Third session of a masterclass series on sales for founders and builders.' },
+  { title: 'German British Conference', issuer: 'German British Forum', date: '2026', text: 'Conference on technology and transatlantic innovation, with talks from OpenAI, Reid Hoffman and Conrad Wolfram.' },
+  { title: 'Founder & investor talks', issuer: 'OX1 Incubator, EWOR and Oxford societies', date: 'From Oct 2026', text: 'Fireside chats with Chiron (YC X25), Egoist Machines (YC S26), SV Angel and Browder Capital, and Quinten Selhorst (EWOR) on building and scaling a tech company, plus the OX1 Creative Industries and Biotech & Medtech track launches.' },
+];

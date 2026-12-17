@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import photo from './assets/profile.jpg';
 import {
   profile, stats, experience, education, research, books, projects,
-  projectCategories, channels, otherMade, skills, awards, certifications, languages, memberships,
+  projectCategories, channels, otherMade, skills, awards, certifications, languages, memberships, professionalDevelopment,
 } from './data.js';
 import { caseStudies } from './caseStudies.js';
 
@@ -223,21 +223,48 @@ function Research() {
   );
 }
 
-// Remembered so the filter survives a trip to a case study and back.
+// Remembered so the filter, search and page survive a trip to a case study and back.
 let lastCategory = 'all';
+let lastProjectQuery = '';
+let lastProjectPage = 0;
+const PROJECT_PAGE_SIZE = 9;
+
+const projectMatches = (p, q) =>
+  !q || [p.name, p.text, ...p.tech].some((f) => f.toLowerCase().includes(q));
 
 function Projects() {
   const [cat, setCatState] = useState(lastCategory);
-  const setCat = (c) => { lastCategory = c; setCatState(c); };
-  const shown = cat === 'all' ? allProjects : allProjects.filter((p) => p.cat === cat);
+  const [query, setQueryState] = useState(lastProjectQuery);
+  const [page, setPageState] = useState(lastProjectPage);
+  const setPage = (n) => { lastProjectPage = n; setPageState(n); };
+  const setCat = (c) => { lastCategory = c; setCatState(c); setPage(0); };
+  const setQuery = (v) => { lastProjectQuery = v; setQueryState(v); setPage(0); };
+  const q = query.trim().toLowerCase();
+  const searched = allProjects.filter((p) => projectMatches(p, q));
+  const matches = cat === 'all' ? searched : searched.filter((p) => p.cat === cat);
+  const pages = Math.max(1, Math.ceil(matches.length / PROJECT_PAGE_SIZE));
+  const current = Math.min(page, pages - 1);
+  const shown = matches.slice(current * PROJECT_PAGE_SIZE, (current + 1) * PROJECT_PAGE_SIZE);
+  const goTo = (n) => {
+    setPage(n);
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
   return (
     <Section id="projects" index="04" title="Projects">
       <p className="section-note reveal">
         <span className="accent">★ Featured</span> projects are my strongest work and come first. Projects marked <span className="accent">Read more</span> have a full write-up: the problem, the approach and the outcome.
       </p>
+      <input
+        type="search"
+        className="search reveal"
+        placeholder="Search projects, e.g. React, Unity, LLM…"
+        aria-label="Search projects"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
       <div className="filters reveal" role="tablist">
         {projectCategories.map((c) => {
-          const count = c.id === 'all' ? allProjects.length : allProjects.filter((p) => p.cat === c.id).length;
+          const count = c.id === 'all' ? searched.length : searched.filter((p) => p.cat === c.id).length;
           return (
             <button
               key={c.id}
@@ -273,6 +300,8 @@ function Projects() {
           </article>
         ))}
       </div>
+      {shown.length === 0 && <p className="muted">No projects match “{query}”{cat !== 'all' ? ' in this category' : ''}.</p>}
+      <Pager pages={pages} current={current} onChange={goTo} total={matches.length} noun="project" label="Project pages" />
       <div className="creative reveal">
         <div>
           <h4>YouTube channels</h4>
@@ -396,6 +425,7 @@ function Skills() {
           </div>
         ))}
       </div>
+      <ProfessionalDevelopment />
       <div className="two-col">
         <div className="card reveal">
           <h4>Certifications</h4>
@@ -419,6 +449,70 @@ function Skills() {
         </div>
       </div>
     </Section>
+  );
+}
+
+function Pager({ pages, current, onChange, total, noun, label }) {
+  if (pages <= 1) return null;
+  return (
+    <nav className="filters pager" aria-label={label}>
+      <button onClick={() => onChange(current - 1)} disabled={current === 0} aria-label="Previous page">←</button>
+      {Array.from({ length: pages }, (_, i) => (
+        <button
+          key={i}
+          className={i === current ? 'active' : ''}
+          aria-current={i === current ? 'page' : undefined}
+          onClick={() => onChange(i)}
+        >
+          {i + 1}
+        </button>
+      ))}
+      <button onClick={() => onChange(current + 1)} disabled={current === pages - 1} aria-label="Next page">→</button>
+      <span className="count">{total} {noun}{total === 1 ? '' : 's'}</span>
+    </nav>
+  );
+}
+
+const PD_PAGE_SIZE = 3;
+
+function ProfessionalDevelopment() {
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(0);
+  const q = query.trim().toLowerCase();
+  const matches = q
+    ? professionalDevelopment.filter((p) =>
+        [p.title, p.issuer, p.date, p.text].some((f) => f.toLowerCase().includes(q)))
+    : professionalDevelopment;
+  const pages = Math.max(1, Math.ceil(matches.length / PD_PAGE_SIZE));
+  const current = Math.min(page, pages - 1);
+  const shown = matches.slice(current * PD_PAGE_SIZE, (current + 1) * PD_PAGE_SIZE);
+
+  return (
+    <div className="card reveal awards pd">
+      <div className="pd-head">
+        <h4>Professional development</h4>
+        <input
+          type="search"
+          className="search"
+          placeholder="Search events…"
+          aria-label="Search professional development events"
+          value={query}
+          onChange={(e) => { setQuery(e.target.value); setPage(0); }}
+        />
+      </div>
+      {shown.length === 0 ? (
+        <p className="muted">No events match “{query}”.</p>
+      ) : shown.map((p) => (
+        <div key={p.title} className="award">
+          <p className="award-head">
+            <span>{p.title}</span>
+            <span className="muted mono">{p.issuer} · {p.date}</span>
+          </p>
+          <p>{p.text}</p>
+        </div>
+      ))}
+      <Pager pages={pages} current={current} onChange={setPage} total={matches.length} noun="event" label="Professional development pages" />
+    </div>
   );
 }
 
