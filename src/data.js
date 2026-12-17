@@ -341,6 +341,7 @@ export const awards = [
 ];
 
 export const certifications = [
+  'BlueDot Impact — Future of AI (Dec 2026)',
   'Hack-Nation — Acknowledgment of Participation, Hack-Nation Oxford Hackathon (Nov 2026)',
   'AmplifyME — Finance Accelerator Simulation: Sales & Trading and Asset Management (2026)',
   'AWS Certified Solutions Architect – Associate (2023)',
