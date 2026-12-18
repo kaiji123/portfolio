@@ -29,6 +29,16 @@ export const stats = [
 
 export const experience = [
   {
+    company: "University of Oxford · Nuffield Department of Medicine · St Hilda's College",
+    role: 'Graduate Student (full-time)',
+    period: 'Oct 2026 – present',
+    place: 'Oxford, United Kingdom · On-site',
+    points: [
+      'Full-time MSc in Modelling for Global Health, run by the Nuffield Department of Medicine; member of St Hilda’s College.',
+      'Training in mathematical modelling of infectious diseases, medical statistics, data science and health economics, in R.',
+    ],
+  },
+  {
     company: 'Outlier · Scale AI',
     role: 'AI Agent Evaluation Trainee',
     period: 'Apr 2026',
@@ -121,7 +131,7 @@ export const education = [
     school: 'University of Oxford',
     degree: 'MSc Modelling for Global Health',
     period: 'Oct 2026 – present',
-    detail: "St Hilda's College",
+    detail: "Nuffield Department of Medicine · St Hilda's College",
     modules: [
       'Mathematics for Modellers',
       'Introduction to R for Modellers',
