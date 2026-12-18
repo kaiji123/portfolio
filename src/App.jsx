@@ -443,7 +443,7 @@ function Skills() {
           {memberships.map((m) => (
             <p key={m.org} className="lang">
               <span className="muted mono">{m.role} · {m.dates}</span>
-              <span>{m.org}, {m.school}</span>
+              <span>{m.school ? `${m.org}, ${m.school}` : m.org}</span>
             </p>
           ))}
         </div>

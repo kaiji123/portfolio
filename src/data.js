@@ -342,6 +342,7 @@ export const awards = [
 
 export const certifications = [
   'BlueDot Impact — Future of AI (Dec 2026)',
+  'German British Conference — Certificate of Participation, Delegate, Saïd Business School, Oxford (Nov 2026)',
   'Hack-Nation — Acknowledgment of Participation, Hack-Nation Oxford Hackathon (Nov 2026)',
   'AmplifyME — Finance Accelerator Simulation: Sales & Trading and Asset Management (2026)',
   'AWS Certified Solutions Architect – Associate (2023)',
@@ -364,6 +365,7 @@ export const languages = [
 ];
 
 export const memberships = [
+  { org: 'Cohere Labs Community', role: 'Community Member', dates: 'Dec 2026 – Present' },
   { org: 'Oxford AI Safety Initiative (OAISI)', role: 'Community Member', dates: 'Nov 2026 – Present', school: 'University of Oxford' },
   { org: 'Oxford AI Society (OxAI)', role: 'General Member', dates: 'Nov 2026 – Present', school: 'University of Oxford' },
   { org: 'The Oxford Union Society', role: 'Lifetime Member', dates: 'Nov 2026 – Present', school: 'University of Oxford' },
@@ -374,12 +376,12 @@ export const memberships = [
 
 export const professionalDevelopment = [
   { title: 'Oxford DevFest 2026', issuer: 'Google Developer Group Oxford', date: 'Dec 2026', text: 'One-day festival on AI-assisted software development and AI startups, with speakers from Google Cloud, Google for Startups Accelerator EMEA and Google Developer Experts.' },
+  { title: 'German British Conference 2026 — Delegate', issuer: 'German British Conference · Saïd Business School, Oxford', date: 'Nov 2026', text: 'Delegate at the inaugural German British Conference (27–29 Nov): three days of more than thirty keynotes, panels and firesides across six thematic streams, bringing together leaders from politics, business, academia and the media of both countries, including talks from OpenAI, Reid Hoffman and Conrad Wolfram.' },
   { title: 'How Is AI Governed? Policy Developments in the US and EU', issuer: 'Oxford AI Safety Initiative (OAISI)', date: 'Nov 2026', text: 'Seminar and group exercise on AI regulation and governance frameworks in the US and EU.' },
   { title: 'Masterclass: Making LLMs Dependable', issuer: 'Emily Phuong Nghiem (Meta, ex-Bloomberg)', date: 'Nov 2026', text: 'Taking LLM systems from prototype to dependable product: accuracy, reliability and scale.' },
   { title: 'Talk with Neel Nanda (Google DeepMind)', issuer: 'Mathematical Institute, University of Oxford', date: 'Nov 2026', text: 'Talk by Neel Nanda, who leads the mechanistic interpretability team at Google DeepMind.' },
   { title: 'FIRESIDE: Sovereign AI', issuer: 'Oxford Artificial Intelligence Society (OxAI)', date: 'Nov 2026', text: 'Fireside chat on sovereign AI: how nations build and control their own AI models, compute and data.' },
   { title: 'Distinguished Speaker Seminar with David Baker', issuer: 'Department of Statistics, University of Oxford', date: 'Nov 2026', text: 'Seminar by David Baker, 2024 Nobel laureate in Chemistry and director of the Institute for Protein Design (University of Washington), on "Advances in computational protein design": using deep learning to design new proteins from scratch for challenges in health, technology and sustainability.' },
   { title: 'Masterclass: Sales (Part 3) with Udai Dhamija', issuer: 'Oxbridge AI X · Online', date: 'Nov 2026', text: 'Third session of a masterclass series on sales for founders and builders.' },
-  { title: 'German British Conference', issuer: 'German British Forum', date: '2026', text: 'Conference on technology and transatlantic innovation, with talks from OpenAI, Reid Hoffman and Conrad Wolfram.' },
   { title: 'Founder & investor talks', issuer: 'OX1 Incubator, EWOR and Oxford societies', date: 'From Oct 2026', text: 'Fireside chats with Chiron (YC X25), Egoist Machines (YC S26), SV Angel and Browder Capital, and Quinten Selhorst (EWOR) on building and scaling a tech company, plus the OX1 Creative Industries and Biotech & Medtech track launches.' },
 ];
