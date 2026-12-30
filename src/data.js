@@ -352,6 +352,8 @@ export const awards = [
 ];
 
 export const certifications = [
+  'Google Cloud Certified Professional Machine Learning Engineer (Dec 2026)',
+  'BCG — Introduction to Strategy Consulting Job Simulation (Dec 2026)',
   'BlueDot Impact — Future of AI (Dec 2026)',
   'German British Conference — Certificate of Participation, Delegate, Saïd Business School, Oxford (Nov 2026)',
   'Hack-Nation — Acknowledgment of Participation, Hack-Nation Oxford Hackathon (Nov 2026)',
