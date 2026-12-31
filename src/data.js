@@ -190,6 +190,13 @@ export const research = [
     href: 'https://arxiv.org/abs/2611.24330',
   },
   {
+    title: 'Searching Beyond ReLU: A Reproducible Exploration of 6,194 Activation Functions',
+    kind: 'Paper · Zenodo',
+    text: 'Searches 6,194 fixed activation curves in a small network trained on handwritten digits. The leading curve, Blend, scored 98.31% on the test set against 97.03% for ReLU across 20 matched training seeds, though ReLU ran about four times faster at inference on one CPU thread. The results cover a single data split, so whether the gains transfer to other tasks is still open.',
+    href: 'https://zenodo.org/records/25845354',
+    extra: { label: 'Code', href: 'https://github.com/kaiji123/activationLab' },
+  },
+  {
     title: 'A Hierarchical Adaptive Standard Gamble for Cross-Species Welfare Valuation',
     kind: 'Paper · Zenodo',
     text: 'A Bayesian adaptive Standard Gamble that learns from previous respondents to pick informative offers, extends to non-human animals through a behavioural gamble, and separates probability weighting from state utility in a two-stage design. Benchmarked against three other elicitation methods in Monte Carlo simulation.',
