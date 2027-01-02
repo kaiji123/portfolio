@@ -12,6 +12,8 @@ const allProjects = projects
   .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 const studied = allProjects.filter((p) => p.study);
 const projectPath = (p) => `#/projects/${p.slug}`;
+// Old case study slugs, so links shared before a rename still open.
+const RENAMED = { 'trace-lab': 'coditut' };
 const DEFAULT_TITLE = document.title;
 
 function useHash() {
@@ -546,7 +548,7 @@ export default function App() {
   const toggleTheme = useTheme();
   const hash = useHash();
   const slug = hash.match(/^#\/projects\/([\w-]+)/)?.[1];
-  const project = slug && studied.find((p) => p.slug === slug);
+  const project = slug && studied.find((p) => p.slug === (RENAMED[slug] || slug));
   const wasDetail = useRef(false);
   useReveal();
 

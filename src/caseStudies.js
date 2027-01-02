@@ -215,15 +215,18 @@ export const caseStudies = {
       'Deployed as a static site on Firebase Hosting with reCAPTCHA Enterprise App Check and dev-only API keys stripped from production builds. Built for Google’s #BuildHybridAI 2026 hackathon.',
     ],
   },
-  'Trace Lab': {
-    subtitle: 'Step-through traces of coding interview problems',
+  Coditut: {
+    subtitle: 'Open-source, step-through traces of coding interview problems (formerly Trace Lab)',
     role: 'Solo — design, trace engine, content and tooling',
-    links: [{ label: 'Try the live demo', href: `${import.meta.env.BASE_URL}trace-lab.html` }],
+    links: [
+      { label: 'Try the live demo', href: `${import.meta.env.BASE_URL}coditut.html` },
+      { label: 'Code on GitHub', href: 'https://github.com/kaiji123/coditut' },
+    ],
     stats: [
       { value: '199', label: 'problems, all of Blind 75 included' },
       { value: '19', label: 'patterns, each with a reusable template' },
-      { value: '4,467', label: 'traced steps across 385 preset inputs' },
-      { value: '1,835', label: 'auto-generated predict-the-next-step questions' },
+      { value: '4,386', label: 'traced steps across 385 preset inputs' },
+      { value: '1,809', label: 'auto-generated predict-the-next-step questions' },
     ],
     problem:
       'Interview prep usually means reading a finished solution and nodding along. In the interview you have to run the algorithm in your head instead: know where each pointer moves, what the hash map holds and why the loop stops. Static diagrams skip the steps that matter, generic code visualisers show raw memory rather than the idea, and nothing checks that you can predict the next step yourself.',
@@ -233,7 +236,7 @@ export const caseStudies = {
       'A small set of view builders draws state the way you would sketch it on a whiteboard: arrays with named pointers, hash maps, sets, grids, binary and n-ary trees, linked lists, graphs, heaps, bar charts, intervals and bit rows.',
       'Every problem states its invariant, the thing that stays true at every step, shown under the caption. The point is to learn why the algorithm is correct, not just what it does.',
       'Problems are grouped into 19 patterns (two pointers, sliding window, monotonic stack, union-find, 1-D DP and so on). Each pattern lists the signals that give it away and a template to start from.',
-      'You can trace any custom input as well as the presets. Inputs are validated, and seeded random inputs can be reproduced from their seed.',
+      'You can trace your own inputs as well as the presets. Each one is validated before it runs.',
     ],
     sections: [
       {
@@ -243,7 +246,17 @@ export const caseStudies = {
           'Recall mode hides the pattern, key insight and approach until you have guessed them. Hide code blanks out the solution line by line.',
           'Pattern drill: ten timed cards where you read a problem statement and pick the pattern, with the misses listed for review at the end.',
           'Spaced repetition: grading a problem schedules it again in 10 minutes, a day, or a growing number of days, and the sidebar shows what is due.',
-          'A cross-reference to Cracking the Coding Interview (6th ed.) links 114 problems to their book numbers.',
+          'A problem network maps how the 199 problems connect, by pattern and by the techniques their solutions share.',
+        ],
+      },
+      {
+        title: 'Beyond the traces',
+        points: [
+          'Quant: 23 probability, expected value and betting questions, each with an interactive picture and a live Monte Carlo simulation that settles on the exact answer.',
+          'Pandas & NumPy: 29 short, timed tasks. C++: 31 trading-style questions, 17 of them coding. There are data science recall cards too.',
+          'Run executes your Python or C++ on your own machine and compares it with the reference solution on the same inputs, so no expected values are written by hand.',
+          'Interview mode and code review send your answer to Claude through a small local server and return a score, the points you missed and tips.',
+          'The hosted demo has no server, so there Run is unavailable and Claude feedback falls back to self-checks. Clone the repo and run npm start for both.',
         ],
       },
       {
@@ -253,21 +266,22 @@ export const caseStudies = {
         points: [
           'The test runner plays every problem on every preset input. It checks the result against the expected output, that every frame is tied to a real code line, that no trace runs away (traces are capped at 600 steps), and that every quiz question has distinct options including the right one.',
           'A second check exports the Python shown on screen and runs it against the same inputs, so the displayed code and the animation can never disagree.',
-          'Current run: 199 problems, 385 inputs, 4,467 steps, 0 failures. All displayed Python solutions pass.',
+          'Current run: 199 problems, 385 inputs, 4,386 steps, 0 failures. All displayed Python solutions pass.',
         ],
       },
       {
         title: 'Shipping it',
         points: [
-          'A small Node build script bundles everything into one self-contained HTML file (about 700 KB) that opens in any browser with no server or install.',
+          'A small Node build script bundles everything into one self-contained HTML file (about 1.2 MB) that opens in any browser with no server or install.',
           'The same build also produces an installable offline PWA. The service worker’s cache name is a hash of the build, so a new version replaces the old offline copy.',
           'npm run phone serves the app from the PC through a temporary Cloudflare tunnel and shows a QR code. Scan it, install, and the app keeps working offline after the link closes.',
           'Progress lives on the device. A copyable progress code moves it to a phone or a new install.',
+          'Open source under the MIT licence, with instructions for adding a problem and testing it.',
         ],
       },
     ],
     outcome: [
-      'A complete visual study tool covering all of Blind 75, NeetCode essentials and Cracking the Coding Interview problems: 199 problems in 19 patterns.',
+      'An open-source visual study tool covering all of Blind 75 plus 124 more problems: 199 in 19 patterns.',
       'Every trace is tested on every input, and every on-screen solution is verified in Python, so learners can trust each step they are shown.',
       'Practice goes beyond watching: prediction quizzes, recall, timed pattern drills and spaced repetition, on a laptop or offline on a phone.',
     ],
